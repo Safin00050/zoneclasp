@@ -9,7 +9,7 @@ import { encodeSignedReceipt, newReceiptId, storePending } from "@/lib/receipts"
 import type { CheckAttestation, CheckId, Receipt } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
-export const maxDuration = 120;
+export const maxDuration = 300;
 
 function json(body: unknown, status = 200) {
   return NextResponse.json(body, {
