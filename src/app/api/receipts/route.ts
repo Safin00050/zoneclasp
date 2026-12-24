@@ -39,9 +39,15 @@ export async function POST(request: Request) {
       ? (body.value as { auditRef?: unknown; pendingToken?: unknown })
       : {};
 
-  const pending =
-    (await readPending(gate.session.id)) ??
-    (typeof input.pendingToken === "string" ? await decodeSignedReceipt(input.pendingToken) : null);
+  // The signed pendingToken is the receipt the page is showing. The server-side
+  // pending copy lives in the memory of one serverless instance, so on Vercel a
+  // later save can land on an instance that still holds an older lookup from the
+  // same session. Prefer the token and only fall back to the stored copy.
+  const fromToken =
+    typeof input.pendingToken === "string" && input.pendingToken
+      ? await decodeSignedReceipt(input.pendingToken)
+      : null;
+  const pending = fromToken ?? (await readPending(gate.session.id));
 
   if (!pending) {
     return NextResponse.json({ error: "Run a check first, then save the receipt." }, { status: 400 });
