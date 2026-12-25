@@ -16,7 +16,7 @@ A single public DNS answer can be stale, cached, or simply wrong for a few minut
 
 Live proofs stay off until `ZONECLASP_PRIMUS_APP_ID` and `ZONECLASP_PRIMUS_APP_SECRET` are set. Until then the app still reads both resolvers and can save an unsigned receipt.
 
-When both keys are present, the server uses [`@primuslabs/zktls-core-sdk`](https://www.npmjs.com/package/@primuslabs/zktls-core-sdk) in `proxytls` mode. Because a single TLS session talks to one host at a time, each selected record runs two separate single-URL attestations — one to Google DoH (`dns.google`) and one to Cloudflare DoH (`mozilla.cloudflare-dns.com`) — verifies both attestor signatures on the server, and combines both proofs into one receipt.
+When both keys are present, the server uses [`@primuslabs/zktls-core-sdk`](https://www.npmjs.com/package/@primuslabs/zktls-core-sdk) in `proxytls` mode. Because a single TLS session talks to one host at a time, each selected record runs two separate single-URL attestations (one to Google DoH (`dns.google`) and one to Cloudflare DoH (`mozilla.cloudflare-dns.com`)) verifies both attestor signatures on the server, and combines both proofs into one receipt.
 
 ```ts
 const request = {
