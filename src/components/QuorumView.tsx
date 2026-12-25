@@ -8,9 +8,9 @@ function ResolverCard({ reading }: { reading: ResolverReading }) {
       <p className="small muted mono">{reading.url}</p>
       {reading.error ? <p className="fail">{reading.error}</p> : null}
       <p>
-        Status {reading.status ?? "—"} {reading.statusName}
+        Status {reading.status ?? "n/a"} {reading.statusName}
         {" · "}
-        AD {reading.ad === null ? "—" : reading.ad ? "true" : "false"}
+        AD {reading.ad === null ? "n/a" : reading.ad ? "true" : "false"}
       </p>
       {reading.answers.length === 0 ? <p className="muted">No answers.</p> : null}
       {reading.answers.map((answer, index) => (
